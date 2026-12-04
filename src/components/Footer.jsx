@@ -30,7 +30,7 @@ const Footer = ({ onOpenResume }) => {
               </div>
               <div className="brand-text">
                 <span className="brand-name">{personalInfo.name}</span>
-                <span className="brand-role">Full Stack Developer</span>
+                <span className="brand-role">Tech: Node.js, PostgreSQL, Express.js</span>
               </div>
             </div>
 

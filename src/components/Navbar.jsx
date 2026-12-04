@@ -66,7 +66,7 @@ const Navbar = ({ onOpenResume }) => {
           </div>
           <div className="brand-text">
             <span className="brand-name">{personalInfo.name}</span>
-            <span className="brand-role">Full Stack Developer</span>
+            <span className="brand-role">Tech: Node.js, PostgreSQL, Express.js</span>
           </div>
         </a>
 
@@ -119,7 +119,7 @@ const Navbar = ({ onOpenResume }) => {
           <div className="mobile-drawer-header">
             <div className="brand-text">
               <span className="brand-name">{personalInfo.name}</span>
-              <span className="brand-role">Full Stack Developer</span>
+              <span className="brand-role">Tech: Node.js, PostgreSQL, Express.js</span>
             </div>
             <button 
               className="mobile-drawer-close"
@@ -222,9 +222,9 @@ const Navbar = ({ onOpenResume }) => {
         .brand-role {
           font-size: 0.75rem;
           color: #38bdf8;
-          font-weight: 800;
-          letter-spacing: 0.8px;
-          text-transform: uppercase;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-transform: none;
         }
 
         .navbar-links-desktop {
