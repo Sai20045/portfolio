@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@source not "../node_modules";
+
+/* ---------------------------------------------------------
+   Colour tokens as CSS variables, so light/dark mode swaps
+   the palette without dark: on every class.
+   --------------------------------------------------------- */
+:root {
+  --bg: #f3f2ee;
+  --card: #ffffff;
+  --card-2: #f7f6f2;
+  --ink: #141413;
+  --ink-2: #55534e;
+  --ink-3: #6f6b64;
+  --line: #e5e2db;
+  --accent: #c2410c;
+  --accent-soft: #fcebe1;
+  --accent-ink: #ffffff;
+  --invert: #141413;
+  --invert-ink: #f3f2ee;
+  --invert-line: #33322f;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+[data-theme="dark"] {
+  --bg: #0e0e0d;
+  --card: #181817;
+  --card-2: #1f1f1d;
+  --ink: #eeede8;
+  --ink-2: #a7a49b;
+  --ink-3: #908c83;
+  --line: #2a2927;
+  --accent: #f0793d;
+  --accent-soft: #2b1a10;
+  --accent-ink: #140a04;
+  --invert: #eeede8;
+  --invert-ink: #141413;
+  --invert-line: #d2cfc6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0e0d;
+    --card: #181817;
+    --card-2: #1f1f1d;
+    --ink: #eeede8;
+    --ink-2: #a7a49b;
+    --ink-3: #908c83;
+    --line: #2a2927;
+    --accent: #f0793d;
+    --accent-soft: #2b1a10;
+    --accent-ink: #140a04;
+    --invert: #eeede8;
+    --invert-ink: #141413;
+    --invert-line: #d2cfc6;
+  }
+}
+
+/* dark: = manual toggle, or system dark unless forced light */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-invert: var(--invert);
+  --color-invert-ink: var(--invert-ink);
+  --color-invert-line: var(--invert-line);
+}
+
+@theme {
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* md = desktop-nav breakpoint (900px) */
+  --breakpoint-md: 56.25rem;
+  /* nav = full desktop menu (8 links need room) */
+  --breakpoint-nav: 76rem;
+
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+
+  --animate-marquee: marquee 45s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(.2, .7, .2, 1) infinite;
+  @keyframes ping-soft {
+    0% { transform: scale(.6); opacity: .8; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+}
+
+/* ---------- Reusable utilities ---------- */
+@utility wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+/* small uppercase pill above section titles */
+@utility eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-accent) 30%, transparent);
+  background: var(--color-accent-soft);
+  padding: .4rem .9rem;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* skill tag inside running text */
+@utility tag-inline {
+  font-weight: 600;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+/* placeholder <span data-icon="..."> filled with an SVG by main.js */
+@utility icon {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  html:has(dialog[open]) { overflow: hidden; }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------- Bits that read better as plain CSS ---------- */
+@layer components {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .7s var(--ease-soft), transform .7s var(--ease-soft),
+                translate .3s var(--ease-soft), box-shadow .3s var(--ease-soft), border-color .3s;
+  }
+
+  /* Card hover: lift + soft shadow (uses translate so it never fights the reveal transform) */
+  .card {
+    transition: translate .3s var(--ease-soft), box-shadow .3s var(--ease-soft), border-color .3s;
+  }
+  @media (hover: hover) {
+    .card:hover {
+      translate: 0 -4px;
+      border-color: color-mix(in oklab, var(--color-accent) 35%, var(--color-line));
+      box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.04),
+        0 12px 24px -12px rgb(0 0 0 / 0.14),
+        0 28px 56px -28px color-mix(in oklab, var(--color-accent) 45%, transparent);
+    }
+  }
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Arrows between pipeline steps: down when stacked, right in a row */
+  .pipeline-step + .pipeline-step::before {
+    content: "↓";
+    position: absolute;
+    left: 24px;
+    top: -21px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-ink-3);
+  }
+  @media (width >= 64rem) {
+    .pipeline-step + .pipeline-step::before {
+      content: "→";
+      left: -19px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .card, .card:hover { translate: none; transition: none; }
+    .animate-float, .animate-marquee { animation: none; }
+  }
+}

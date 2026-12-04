@@ -1,28 +1,608 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2306b6d4'/><text x='50%' y='65%' font-size='55' font-weight='bold' text-anchor='middle' fill='%23070a12'>SP</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="title" content="Sai Pradeep | Python Full Stack Developer Portfolio" />
-    <meta name="description" content="Personal portfolio of Sai Pradeep - Fresher Python Full Stack Developer and BE Computer Science Engineering Graduate. Experienced in Python, Django, React.js, JavaScript, SQL, REST APIs." />
-    <meta name="keywords" content="Sai Pradeep, Python Developer, Python Full Stack Developer, Django Developer, React Developer, Software Engineer Fresher, BE CSE" />
-    <meta name="author" content="Sai Pradeep" />
-    
-    <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Sai Pradeep | Python Full Stack Developer Portfolio" />
-    <meta property="og:description" content="Explore projects, skills, certifications, and experience of Sai Pradeep, a Fresher Python Full Stack Developer & BE CSE Graduate." />
-    <meta property="og:image" content="/projects/holiday_tour_booking.png" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sai Pradeep S — Full Stack Developer</title>
+  <meta name="description" content="Sai Pradeep S — Full Stack Developer from Chennai skilled in Python, Django, JavaScript, React.js and SQL, with hands-on AI and computer vision experience.">
+  <meta name="author" content="Sai Pradeep S">
+  <meta property="og:title" content="Sai Pradeep S — Full Stack Developer">
+  <meta property="og:description" content="Full Stack Developer building responsive, scalable web applications in Python, Django and React.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/sai-pradeep.jpg">
+  <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 
-    <title>Sai Pradeep | Python Full Stack Developer Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="bg-bg font-sans text-[16px] leading-relaxed text-ink antialiased transition-colors duration-300 sm:text-[17px]">
+  <!-- scroll progress -->
+  <div id="scroll-progress" class="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left scale-x-0 bg-accent" aria-hidden="true"></div>
+
+  <!-- back to top -->
+  <a href="#home" id="to-top" aria-label="Back to top"
+     class="pointer-events-none fixed right-4 bottom-4 z-40 grid size-11 sm:right-5 sm:bottom-5 sm:size-12 translate-y-3 place-items-center rounded-full bg-ink text-bg opacity-0 shadow-[0_12px_28px_-10px_rgb(0_0_0/0.45)] transition-all duration-300 hover:bg-accent hover:text-accent-ink [&.is-visible]:pointer-events-auto [&.is-visible]:translate-y-0 [&.is-visible]:opacity-100">
+    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <a href="#main" class="absolute -top-16 left-3 z-[100] rounded-lg bg-ink px-3.5 py-2 text-sm text-bg focus:top-3">Skip to content</a>
+
+  <!-- ================= HEADER =================
+       Top of page: full-width bar touching both edges.
+       On scroll (.is-scrolled): shrinks into a floating card. -->
+  <header class="site-header group sticky top-0 z-50 transition-[padding] duration-500 ease-soft [&.is-scrolled]:px-(--gutter) [&.is-scrolled]:pt-3">
+    <div class="mx-auto max-w-[100vw] border-b border-line bg-bg/80 backdrop-blur-md backdrop-saturate-150 transition-all duration-500 ease-soft group-[.is-scrolled]:max-w-[1240px] group-[.is-scrolled]:rounded-2xl group-[.is-scrolled]:border group-[.is-scrolled]:bg-card/85 group-[.is-scrolled]:shadow-[0_10px_34px_-14px_rgb(0_0_0/0.25)]">
+      <div class="relative mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-(--gutter) py-3 transition-all duration-500 ease-soft group-[.is-scrolled]:px-3 group-[.is-scrolled]:py-2">
+
+        <a href="#home" class="group/logo flex items-center gap-3" aria-label="Sai Pradeep S, home">
+          <span class="grid size-10 place-items-center rounded-xl border border-accent/30 bg-accent-soft text-accent transition-colors group-hover/logo:bg-accent group-hover/logo:text-accent-ink">
+            <span data-icon="code" class="icon size-5"></span>
+          </span>
+          <span class="leading-tight">
+            <span class="block font-display text-[16px] font-bold tracking-tight">Sai Pradeep S</span>
+            <span class="block font-mono text-[10px] font-medium tracking-[.14em] whitespace-nowrap text-accent uppercase">Full Stack Developer</span>
+          </span>
+        </a>
+
+        <nav id="nav" aria-label="Primary"
+             class="flex max-nav:invisible max-nav:absolute max-nav:inset-x-3 max-nav:top-full max-nav:mt-2 max-nav:-translate-y-2 max-nav:flex-col max-nav:rounded-2xl max-nav:border max-nav:border-line max-nav:bg-card max-nav:p-2 max-nav:opacity-0 max-nav:shadow-xl max-nav:transition-all max-nav:duration-200 nav:items-center nav:gap-0.5 [&.is-open]:visible [&.is-open]:translate-y-0 [&.is-open]:opacity-100">
+          <a href="#home" class="relative rounded-lg px-3 py-2 text-[14.5px] font-medium text-ink-2 transition-[color,scale,translate] duration-300 ease-soft hover:text-ink nav:hover:-translate-y-0.5 nav:hover:scale-[1.07] max-nav:py-3 max-nav:text-lg max-nav:text-ink max-nav:hover:bg-card-2 nav:after:absolute nav:after:inset-x-3 nav:after:bottom-0.5 nav:after:h-0.5 nav:after:origin-left nav:after:scale-x-0 nav:after:rounded-full nav:after:bg-accent nav:after:transition-transform nav:after:duration-300 nav:after:ease-soft nav:hover:after:scale-x-100 [&.is-active]:text-ink [&.is-active]:after:scale-x-100 max-nav:[&.is-active]:bg-card-2">Home</a>
+          <a href="#about" class="relative rounded-lg px-3 py-2 text-[14.5px] font-medium text-ink-2 transition-[color,scale,translate] duration-300 ease-soft hover:text-ink nav:hover:-translate-y-0.5 nav:hover:scale-[1.07] max-nav:py-3 max-nav:text-lg max-nav:text-ink max-nav:hover:bg-card-2 nav:after:absolute nav:after:inset-x-3 nav:after:bottom-0.5 nav:after:h-0.5 nav:after:origin-left nav:after:scale-x-0 nav:after:rounded-full nav:after:bg-accent nav:after:transition-transform nav:after:duration-300 nav:after:ease-soft nav:hover:after:scale-x-100 [&.is-active]:text-ink [&.is-active]:after:scale-x-100 max-nav:[&.is-active]:bg-card-2">About</a>
+          <a href="#skills" class="relative rounded-lg px-3 py-2 text-[14.5px] font-medium text-ink-2 transition-[color,scale,translate] duration-300 ease-soft hover:text-ink nav:hover:-translate-y-0.5 nav:hover:scale-[1.07] max-nav:py-3 max-nav:text-lg max-nav:text-ink max-nav:hover:bg-card-2 nav:after:absolute nav:after:inset-x-3 nav:after:bottom-0.5 nav:after:h-0.5 nav:after:origin-left nav:after:scale-x-0 nav:after:rounded-full nav:after:bg-accent nav:after:transition-transform nav:after:duration-300 nav:after:ease-soft nav:hover:after:scale-x-100 [&.is-active]:text-ink [&.is-active]:after:scale-x-100 max-nav:[&.is-active]:bg-card-2">Skills</a>
+          <a href="#projects" class="relative rounded-lg px-3 py-2 text-[14.5px] font-medium text-ink-2 transition-[color,scale,translate] duration-300 ease-soft hover:text-ink nav:hover:-translate-y-0.5 nav:hover:scale-[1.07] max-nav:py-3 max-nav:text-lg max-nav:text-ink max-nav:hover:bg-card-2 nav:after:absolute nav:after:inset-x-3 nav:after:bottom-0.5 nav:after:h-0.5 nav:after:origin-left nav:after:scale-x-0 nav:after:rounded-full nav:after:bg-accent nav:after:transition-transform nav:after:duration-300 nav:after:ease-soft nav:hover:after:scale-x-100 [&.is-active]:text-ink [&.is-active]:after:scale-x-100 max-nav:[&.is-active]:bg-card-2">Projects</a>
+          <a href="#experience" class="relative rounded-lg px-3 py-2 text-[14.5px] font-medium text-ink-2 transition-[color,scale,translate] duration-300 ease-soft hover:text-ink nav:hover:-translate-y-0.5 nav:hover:scale-[1.07] max-nav:py-3 max-nav:text-lg max-nav:text-ink max-nav:hover:bg-card-2 nav:after:absolute nav:after:inset-x-3 nav:after:bottom-0.5 nav:after:h-0.5 nav:after:origin-left nav:after:scale-x-0 nav:after:rounded-full nav:after:bg-accent nav:after:transition-transform nav:after:duration-300 nav:after:ease-soft nav:hover:after:scale-x-100 [&.is-active]:text-ink [&.is-active]:after:scale-x-100 max-nav:[&.is-active]:bg-card-2">Experience</a>
+          <a href="#education" class="relative rounded-lg px-3 py-2 text-[14.5px] font-medium text-ink-2 transition-[color,scale,translate] duration-300 ease-soft hover:text-ink nav:hover:-translate-y-0.5 nav:hover:scale-[1.07] max-nav:py-3 max-nav:text-lg max-nav:text-ink max-nav:hover:bg-card-2 nav:after:absolute nav:after:inset-x-3 nav:after:bottom-0.5 nav:after:h-0.5 nav:after:origin-left nav:after:scale-x-0 nav:after:rounded-full nav:after:bg-accent nav:after:transition-transform nav:after:duration-300 nav:after:ease-soft nav:hover:after:scale-x-100 [&.is-active]:text-ink [&.is-active]:after:scale-x-100 max-nav:[&.is-active]:bg-card-2">Education</a>
+          <a href="#certifications" class="relative rounded-lg px-3 py-2 text-[14.5px] font-medium text-ink-2 transition-[color,scale,translate] duration-300 ease-soft hover:text-ink nav:hover:-translate-y-0.5 nav:hover:scale-[1.07] max-nav:py-3 max-nav:text-lg max-nav:text-ink max-nav:hover:bg-card-2 nav:after:absolute nav:after:inset-x-3 nav:after:bottom-0.5 nav:after:h-0.5 nav:after:origin-left nav:after:scale-x-0 nav:after:rounded-full nav:after:bg-accent nav:after:transition-transform nav:after:duration-300 nav:after:ease-soft nav:hover:after:scale-x-100 [&.is-active]:text-ink [&.is-active]:after:scale-x-100 max-nav:[&.is-active]:bg-card-2">Certifications</a>
+          <a href="#contact" class="relative rounded-lg px-3 py-2 text-[14.5px] font-medium text-ink-2 transition-[color,scale,translate] duration-300 ease-soft hover:text-ink nav:hover:-translate-y-0.5 nav:hover:scale-[1.07] max-nav:py-3 max-nav:text-lg max-nav:text-ink max-nav:hover:bg-card-2 nav:after:absolute nav:after:inset-x-3 nav:after:bottom-0.5 nav:after:h-0.5 nav:after:origin-left nav:after:scale-x-0 nav:after:rounded-full nav:after:bg-accent nav:after:transition-transform nav:after:duration-300 nav:after:ease-soft nav:hover:after:scale-x-100 [&.is-active]:text-ink [&.is-active]:after:scale-x-100 max-nav:[&.is-active]:bg-card-2">Contact</a>
+          <a href="assets/Sai%20Pradeep%20S_resume.pdf" download="Sai Pradeep S_resume.pdf" data-link="resume"
+             class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 font-semibold text-accent-ink sm:hidden">
+            <span data-icon="download" class="icon size-4"></span> Download Resume
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Switch colour theme"
+                  class="theme-toggle grid size-10 place-items-center rounded-xl border border-line transition-colors hover:border-ink">
+            <svg class="size-[18px] fill-none stroke-current stroke-[1.6] dark:hidden" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="hidden size-[18px] fill-none stroke-current stroke-[1.6] dark:block" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+          <a href="assets/Sai%20Pradeep%20S_resume.pdf" download="Sai Pradeep S_resume.pdf" data-link="resume"
+             class="hidden h-10 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:bg-ink hover:text-bg sm:inline-flex">
+            <span data-icon="download" class="icon size-4"></span> Download Resume
+          </a>
+          <button type="button" aria-expanded="false" aria-controls="nav"
+                  class="menu-toggle inline-flex h-10 items-center rounded-xl border border-line px-3.5 text-sm font-medium nav:hidden">
+            <span class="menu-label">Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="overflow-x-clip">
+
+    <!-- ================= HOME / PROFESSIONAL SUMMARY ================= -->
+    <section id="home" class="wrap relative isolate grid items-center gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-x-16 lg:gap-y-12 lg:pb-24">
+      <!-- soft dot pattern behind the hero -->
+      <div class="pointer-events-none absolute inset-x-0 -top-24 bottom-0 -z-10 bg-[radial-gradient(var(--color-line)_1.2px,transparent_1.2px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_45%,black_20%,transparent_75%)]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-16 right-[8%] -z-10 size-72 rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
+
+
+      <div class="reveal order-2 lg:order-1">
+        <h1 class="font-display text-[clamp(2.6rem,5.4vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.035em]">
+          Professional <span class="text-accent">Summary</span>
+        </h1>
+
+        <p class="mt-6 text-[17px] font-medium text-ink-2 sm:text-lg">
+          I'm a passionate <strong class="font-semibold text-ink">Full Stack Developer</strong> with hands-on internship experience
+          in designing and developing responsive, scalable, and user-friendly web applications.
+        </p>
+
+        <p class="mt-4 text-ink-2">
+          Skilled in
+          <span class="tag-inline">Python</span>, <span class="tag-inline">JavaScript (ES6+)</span>, <span class="tag-inline">Django</span>, <span class="tag-inline">React.js</span>, <span class="tag-inline">Node.js</span>, <span class="tag-inline">Express.js</span>, <span class="tag-inline">SQL</span>, <span class="tag-inline">HTML5</span>, <span class="tag-inline">CSS3</span>, <span class="tag-inline">Bootstrap</span>, <span class="tag-inline">Tailwind CSS</span>, and <span class="tag-inline">RESTful APIs</span>.
+        </p>
+
+        <p class="mt-4 text-ink-2">
+          I have practical experience in building end-to-end applications, developing frontend interfaces, implementing
+          backend functionality, integrating APIs, and managing databases. I'm also exploring
+          <strong class="font-semibold text-ink">Artificial Intelligence</strong> and AI-powered application development to
+          create smarter and more innovative digital solutions.
+        </p>
+      </div>
+
+
+      <!-- Photo -->
+      <div class="group/photo reveal relative order-1 mx-auto w-full max-w-[280px] sm:max-w-[330px] lg:order-2 lg:mt-2 lg:max-w-[370px] lg:self-start">
+        <!-- glow behind the photo (fades in on hover) -->
+        <div class="pointer-events-none absolute -inset-5 -z-10 rounded-[2.75rem] bg-accent opacity-0 blur-3xl transition-opacity duration-500 group-hover/photo:opacity-45" aria-hidden="true"></div>
+        <div class="overflow-hidden rounded-[2rem] border border-line bg-black shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)] transition-[translate,box-shadow,border-color] duration-500 ease-soft group-hover/photo:-translate-y-2 group-hover/photo:border-accent group-hover/photo:shadow-[0_0_0_6px_color-mix(in_oklab,var(--color-accent)_22%,transparent),0_40px_90px_-20px_color-mix(in_oklab,var(--color-accent)_85%,transparent),0_18px_40px_-12px_rgb(0_0_0/0.35)]">
+          <img src="assets/sai-pradeep.jpg" alt="Portrait of Sai Pradeep S" width="1000" height="1000" fetchpriority="high"
+               class="aspect-[4/5] w-full object-cover object-[50%_30%] transition-[scale,filter] duration-500 ease-soft group-hover/photo:scale-[1.04] group-hover/photo:brightness-110 group-hover/photo:saturate-110">
+        </div>
+
+
+      </div>
+      <!-- Buttons -->
+      <div class="reveal order-3 -mt-2 lg:col-span-2 lg:-mt-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3.5 text-[15px] leading-none font-semibold text-bg transition-[color,background-color,scale] duration-200 ease-soft hover:scale-105 active:scale-100 hover:bg-accent hover:text-accent-ink">
+              <span data-icon="folder" class="icon size-[18px]"></span> View Work
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-[15px] leading-none font-semibold text-accent-ink transition-[color,background-color,scale] duration-200 ease-soft hover:scale-105 active:scale-100 hover:bg-ink hover:text-bg">
+              <span data-icon="mail" class="icon size-[18px]"></span> Contact Me
+            </a>
+            <a href="assets/Sai%20Pradeep%20S_resume.pdf" download="Sai Pradeep S_resume.pdf" data-link="resume" class="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3.5 text-[15px] leading-none font-semibold text-bg transition-[color,background-color,scale] duration-200 ease-soft hover:scale-105 active:scale-100 hover:bg-accent hover:text-accent-ink">
+              <span data-icon="download" class="icon size-[18px]"></span> Download Resume
+            </a>
+          </div>
+
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" aria-labelledby="about-h" class="wrap py-12 sm:py-24">
+      <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <p class="eyebrow-pill"><span data-icon="user" class="icon size-3.5"></span> Get to know me</p>
+        <h2 id="about-h" class="mt-4 font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">About <span class="text-accent">Me</span></h2>
+        <p class="mt-4 text-ink-2">A little about who I am and what I do.</p>
+      </div>
+
+      <!-- Who I am: full width, two text columns on large screens -->
+      <div class="card reveal mx-auto max-w-6xl p-6 sm:p-10">
+        <div class="flex items-center gap-3">
+          <span class="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="user" class="icon size-5"></span></span>
+          <h3 class="font-display text-2xl font-bold tracking-tight">Who I am</h3>
+        </div>
+        <div class="mt-6 border-t border-line pt-6 leading-[1.8] text-ink-2 lg:columns-2 lg:gap-12 [&>p]:mb-5 [&>p]:break-inside-avoid [&>p:last-child]:mb-0">
+              <p>
+                Hello! I'm a dedicated and enthusiastic <strong class="font-semibold text-ink">Full Stack Developer</strong> passionate
+                about building modern web applications and solving real-world problems through technology.
+              </p>
+              <p>
+                I have completed my Bachelor's degree in Computer Science and Engineering and gained practical industry exposure
+                through my Full Stack Development internship. During my internship, I worked on Webapplication development, website
+                functionality, administrative modules, and software testing, gaining valuable experience in understanding
+                real-world development workflows.
+              </p>
+              <p>
+                My technical skill set includes Python, JavaScript (ES6+), Django, React.js, Node.js, Express.js, SQL, HTML5, CSS3,
+                Bootstrap, Tailwind CSS, and RESTful APIs. I enjoy working across both frontend and backend development, from
+                designing interactive user interfaces to implementing server-side logic and database operations.
+              </p>
+              <p>
+                I believe in continuous learning and consistently improving my programming, problem-solving, and development
+                skills. Currently, I'm expanding my knowledge of <strong class="font-semibold text-ink">Artificial Intelligence</strong>,
+               and AI integration to explore the development of intelligent, AI-powered full-stack applications.
+              </p>
+              <p>
+                My goal is to become a versatile developer who can build scalable web applications and innovative AI-driven
+                solutions while continuously growing with emerging technologies.
+              </p>
+        </div>
+      </div>
+
+      <!-- Quick facts + highlights: equal-height pair -->
+      <div class="mx-auto mt-5 grid max-w-6xl gap-5 lg:grid-cols-[1.6fr_1fr]">
+        <div class="card reveal p-6 sm:p-8">
+          <h3 class="label-mono text-ink-3">Quick facts</h3>
+          <dl class="mt-5 grid gap-x-8 gap-y-5 text-[15px] sm:grid-cols-2">
+              <div class="flex items-center gap-3 ">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="user" class="icon size-[18px]"></span></span>
+                <div class="min-w-0">
+                  <dt class="label-mono text-ink-3">Name</dt>
+                  <dd class="mt-0.5 font-semibold [overflow-wrap:anywhere]">Sai Pradeep S</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 ">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="briefcase" class="icon size-[18px]"></span></span>
+                <div class="min-w-0">
+                  <dt class="label-mono text-ink-3">Role</dt>
+                  <dd class="mt-0.5 font-semibold [overflow-wrap:anywhere]">Full Stack Developer / AI Engineer</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 ">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="grad" class="icon size-[18px]"></span></span>
+                <div class="min-w-0">
+                  <dt class="label-mono text-ink-3">Education</dt>
+                  <dd class="mt-0.5 font-semibold [overflow-wrap:anywhere]">B.E. CSE, Agni College of Technology</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 ">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="mapPin" class="icon size-[18px]"></span></span>
+                <div class="min-w-0">
+                  <dt class="label-mono text-ink-3">Location</dt>
+                  <dd class="mt-0.5 font-semibold [overflow-wrap:anywhere]">Chennai, Tamil Nadu</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 sm:col-span-2">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="mail" class="icon size-[18px]"></span></span>
+                <div class="min-w-0">
+                  <dt class="label-mono text-ink-3">Email</dt>
+                  <dd class="mt-0.5 font-semibold [overflow-wrap:anywhere]"><a href="mailto:saipradeep2004@gmail.com" class="transition-colors hover:text-accent">saipradeep2004@gmail.com</a></dd>
+                </div>
+              </div>
+          </dl>
+        </div>
+
+        <div class="card reveal grid grid-rows-3 divide-y divide-line overflow-hidden p-0">
+            <div class="flex items-center justify-between gap-4 px-6 py-4">
+              <div>
+                <p class="font-semibold">CGPA</p>
+                <p class="text-sm text-ink-2">B.E. Computer Science</p>
+              </div>
+              <p class="font-display text-3xl leading-none font-bold tracking-tight">8.0</p>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-6 py-4">
+              <div>
+                <p class="font-semibold">Internships</p>
+                <p class="text-sm text-ink-2">Full stack development</p>
+              </div>
+              <p class="font-display text-3xl leading-none font-bold tracking-tight">2</p>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-6 py-4">
+              <div>
+                <p class="font-semibold">Hackathon</p>
+                <p class="text-sm text-ink-2">Ujjain Mahakumbh 2025</p>
+              </div>
+              <p class="font-display text-3xl leading-none font-bold tracking-tight text-accent">Finalist</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS (rendered from js/data.js) ================= -->
+    <section id="skills" aria-labelledby="skills-h" class="wrap py-12 sm:py-24">
+      <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <p class="eyebrow-pill"><span data-icon="layers" class="icon size-3.5"></span> Technical toolkit</p>
+        <h2 id="skills-h" class="mt-4 font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Skills &amp; <span class="text-accent">Tech Stack</span></h2>
+        <p class="mt-4 text-ink-2">Languages, frameworks, databases and tools I work with.</p>
+      </div>
+
+      <div id="skill-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ================= PROJECTS (rendered from js/data.js) ================= -->
+    <section id="projects" aria-labelledby="projects-h" class="wrap py-12 sm:py-24">
+      <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <p class="eyebrow-pill"><span data-icon="folder" class="icon size-3.5"></span> Practical engineering</p>
+        <h2 id="projects-h" class="mt-4 font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Featured <span class="text-accent">Projects</span></h2>
+        <p class="mt-4 text-ink-2">Hands-on project work in full-stack development and AI.</p>
+      </div>
+
+      <div id="project-grid" class="grid gap-6"></div>
+
+      <div class="reveal mt-8 text-center">
+        <a href="https://github.com/Sai20045" target="_blank" rel="noopener" data-link="github"
+           class="inline-flex items-center gap-2 border-b border-current pb-0.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-accent">
+          <span data-icon="github" class="icon size-4"></span> More of my work on GitHub <span data-icon="external" class="icon size-3.5"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience" aria-labelledby="exp-h" class="wrap py-12 sm:py-24">
+      <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <p class="eyebrow-pill"><span data-icon="briefcase" class="icon size-3.5"></span> Career</p>
+        <h2 id="exp-h" class="mt-4 font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Work <span class="text-accent">Experience</span></h2>
+        <p class="mt-4 text-ink-2">Industry internships in full-stack web application development.</p>
+      </div>
+
+      <!-- Timeline (rendered from EXPERIENCE in js/data.js) -->
+      <div class="relative mx-auto max-w-5xl">
+        <span class="absolute top-9 bottom-9 left-[20px] hidden w-px bg-line md:block" aria-hidden="true"></span>
+        <div id="experience-list" class="grid gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education" aria-labelledby="edu-h" class="wrap py-12 sm:py-24">
+      <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <p class="eyebrow-pill"><span data-icon="grad" class="icon size-3.5"></span> Academics</p>
+        <h2 id="edu-h" class="mt-4 font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">My <span class="text-accent">Education</span></h2>
+        <p class="mt-4 text-ink-2">My academic background.</p>
+      </div>
+
+      <div class="mx-auto grid max-w-5xl gap-5">
+        <!-- Degree -->
+        <article class="card reveal p-6 sm:p-8">
+          <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+            <div class="flex items-start gap-4 sm:gap-5">
+              <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent"><span data-icon="grad" class="icon size-7"></span></span>
+              <div>
+                <p class="label-mono text-accent">Undergraduate · <span class="font-bold text-ink">2022 – 2026</span></p>
+                <h3 class="mt-2 font-display text-xl leading-snug font-bold tracking-tight sm:text-2xl">Bachelor of Engineering in Computer Science &amp; Engineering</h3>
+                <p class="mt-1.5 text-ink-2">Agni College of Technology · Anna University</p>
+              </div>
+            </div>
+            <div class="flex shrink-0 items-center gap-4 rounded-xl bg-card-2 px-5 py-4 md:flex-col md:gap-1 md:px-7 md:text-center">
+              <p class="font-display text-3xl leading-none font-bold tracking-tight text-accent">8.0</p>
+              <p class="label-mono text-ink-3">CGPA</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- School -->
+        <div class="grid gap-5 md:grid-cols-2">
+        <article class="card reveal flex items-start gap-4 p-5 sm:p-6">
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-card-2 text-ink-2"><span data-icon="grad" class="icon size-6"></span></span>
+          <div class="min-w-0 flex-1">
+            <p class="label-mono text-ink-2">Class XII · <span class="font-bold text-ink">2021 – 2022</span></p>
+            <h3 class="mt-1 font-display text-lg leading-snug font-bold tracking-tight">Higher Secondary Certificate (HSC)</h3>
+            <p class="mt-0.5 text-[15px] text-ink-2">Government Higher Secondary School</p>
+          </div>
+        </article>
+        <article class="card reveal flex items-start gap-4 p-5 sm:p-6">
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-card-2 text-ink-2"><span data-icon="grad" class="icon size-6"></span></span>
+          <div class="min-w-0 flex-1">
+            <p class="label-mono text-ink-2">Class X · <span class="font-bold text-ink">2019 – 2020</span></p>
+            <h3 class="mt-1 font-display text-lg leading-snug font-bold tracking-tight">Secondary School Leaving Certificate (SSLC)</h3>
+            <p class="mt-0.5 text-[15px] text-ink-2">Government Higher Secondary School</p>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS & AWARDS ================= -->
+    <section id="certifications" aria-labelledby="cert-h" class="wrap py-12 sm:py-24">
+      <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <p class="eyebrow-pill"><span data-icon="award" class="icon size-3.5"></span> Achievements</p>
+        <h2 id="cert-h" class="mt-4 font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Certifications &amp; <span class="text-accent">Awards</span></h2>
+        <p class="mt-4 text-ink-2">Courses completed and recognition received.</p>
+      </div>
+
+      <article class="card reveal mb-5 flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
+        <span class="grid size-16 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent"><span data-icon="trophy" class="icon size-8"></span></span>
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-accent uppercase">Award · 2025</span>
+            <span class="rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-ink-2 uppercase">National level</span>
+          </div>
+          <h3 class="mt-3 font-display text-xl leading-snug font-bold tracking-tight sm:text-2xl">Finalist &amp; Certificate of Appreciation, Ujjain Mahakumbh Hackathon 2025</h3>
+          <p class="mt-2 text-ink-2">
+            A national-level technology challenge organized by the Department of Science &amp; Technology, Government of Madhya Pradesh.
+            Recognized for innovation, technical expertise, and problem-solving abilities displayed during the competition.
+          </p>
+        </div>
+      </article>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="card reveal flex items-start gap-4 p-6 transition-colors hover:border-ink-3">
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-card-2 text-accent"><span data-icon="award" class="icon size-[22px]"></span></span>
+          <div>
+            <h3 class="font-display text-lg leading-snug font-bold tracking-tight">Python Full Stack</h3>
+            <p class="mt-1 text-[15px] text-ink-2">QSpiders Training Institute</p>
+            <p class="mt-3 font-mono text-[11px] tracking-wider text-ink-3 uppercase">Certification</p>
+          </div>
+        </article>
+        <article class="card reveal flex items-start gap-4 p-6 transition-colors hover:border-ink-3">
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-card-2 text-accent"><span data-icon="award" class="icon size-[22px]"></span></span>
+          <div>
+            <h3 class="font-display text-lg leading-snug font-bold tracking-tight">Python 3.x Programming</h3>
+            <p class="mt-1 text-[15px] text-ink-2">SkillRack</p>
+            <p class="mt-3 font-mono text-[11px] tracking-wider text-ink-3 uppercase">Certification</p>
+          </div>
+        </article>
+        <article class="card reveal flex items-start gap-4 p-6 transition-colors hover:border-ink-3">
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-card-2 text-accent"><span data-icon="award" class="icon size-[22px]"></span></span>
+          <div>
+            <h3 class="font-display text-lg leading-snug font-bold tracking-tight">Python for Beginners</h3>
+            <p class="mt-1 text-[15px] text-ink-2">Udemy</p>
+            <p class="mt-3 font-mono text-[11px] tracking-wider text-ink-3 uppercase">Certification</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" aria-labelledby="contact-h" class="wrap py-12 sm:py-24">
+      <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <p class="eyebrow-pill"><span data-icon="mail" class="icon size-3.5"></span> Get In Touch</p>
+        <h2 id="contact-h" class="mt-4 font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Let's Build Something <span class="text-accent">Together</span></h2>
+        <p class="mt-4 text-ink-2">I'm currently looking for opportunities where I can learn, contribute, and grow as a software developer. If you're hiring or would like to connect, feel free to reach out.</p>
+      </div>
+
+      <div class="card reveal mx-auto grid max-w-5xl gap-8 p-5 sm:p-10 md:grid-cols-2 md:gap-12">
+        <div class="flex flex-col">
+          <h3 class="font-display text-2xl font-bold tracking-tight">Contact Information</h3>
+          <p class="mt-3 text-ink-2">Feel free to send an email, give a call, or connect on LinkedIn. I respond promptly!</p>
+
+          <a href="mailto:saipradeep2004@gmail.com?subject=Job%20Opportunity%20%2F%20Full%20Stack%20Inquiry"
+             class="mt-6 inline-flex w-fit items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-[15px] leading-none font-semibold text-accent-ink transition-colors hover:bg-ink hover:text-bg">
+            <span data-icon="send" class="icon size-[18px]"></span> Send an Email
+          </a>
+
+          <div class="mt-auto pt-8">
+            <p class="label-mono text-ink-3">Find Me Online</p>
+            <div class="mt-3 grid grid-cols-2 gap-3">
+              <a href="https://github.com/Sai20045" target="_blank" rel="noopener" data-link="github"
+                 class="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-4 py-3 font-medium transition-colors hover:border-ink">
+                <span data-icon="github" class="icon size-[18px]"></span> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/sai-pradeep-00999a282" target="_blank" rel="noopener" data-link="linkedin"
+                 class="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-4 py-3 font-medium transition-colors hover:border-ink">
+                <span data-icon="linkedin" class="icon size-[18px]"></span> LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <ul class="grid content-center gap-3">
+            <li class="flex items-center gap-4 rounded-xl border border-line bg-card-2 p-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="mail" class="icon size-5"></span></span>
+              <div class="min-w-0 flex-1">
+                <p class="label-mono text-ink-3">Email Address</p>
+                <a href="mailto:saipradeep2004@gmail.com" class="mt-0.5 block text-[15px] font-semibold hover:text-accent">saipradeep2004@<wbr>gmail.com</a>
+              </div>
+              <button type="button" data-copy="saipradeep2004@gmail.com" class="shrink-0 rounded-lg border border-line bg-card px-2.5 py-1.5 font-mono text-[11px] text-ink-2 transition-colors hover:border-ink hover:text-ink">Copy</button>
+            </li>
+            <li class="flex items-center gap-4 rounded-xl border border-line bg-card-2 p-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="phone" class="icon size-5"></span></span>
+              <div>
+                <p class="label-mono text-ink-3">Phone Number</p>
+                <a href="tel:+918072677544" class="mt-0.5 block font-semibold hover:text-accent">+91 8072677544</a>
+              </div>
+            </li>
+            <li class="flex items-center gap-4 rounded-xl border border-line bg-card-2 p-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><span data-icon="mapPin" class="icon size-5"></span></span>
+              <div>
+                <p class="label-mono text-ink-3">Current Location</p>
+                <p class="mt-0.5 font-semibold">Chennai, Tamil Nadu, India</p>
+              </div>
+            </li>
+          </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="mt-10 border-t border-line bg-card">
+    <div class="wrap grid gap-10 py-12 md:grid-cols-2 xl:grid-cols-[auto_1fr_auto] xl:items-center xl:gap-8">
+
+      <div>
+        <a href="#home" class="group/logo inline-flex items-center gap-3">
+          <span class="grid size-10 place-items-center rounded-xl border border-accent/30 bg-accent-soft text-accent"><span data-icon="code" class="icon size-5"></span></span>
+          <span class="leading-tight">
+            <span class="block font-display text-lg font-bold tracking-tight">Sai Pradeep S</span>
+            <span class="block font-mono text-[10px] font-medium tracking-[.14em] whitespace-nowrap text-accent uppercase">Full Stack Developer</span>
+          </span>
+        </a>
+        <p class="mt-4 max-w-[240px] text-sm leading-relaxed text-ink-2">Building responsive, scalable, and user-friendly web applications.</p>
+        <div class="mt-5 flex gap-2">
+          <a href="https://github.com/Sai20045" target="_blank" rel="noopener" data-link="github" aria-label="GitHub" class="grid size-10 place-items-center rounded-xl border border-line transition-colors hover:border-ink"><span data-icon="github" class="icon size-[18px]"></span></a>
+          <a href="https://www.linkedin.com/in/sai-pradeep-00999a282" target="_blank" rel="noopener" data-link="linkedin" aria-label="LinkedIn" class="grid size-10 place-items-center rounded-xl border border-line transition-colors hover:border-ink"><span data-icon="linkedin" class="icon size-[18px]"></span></a>
+          <a href="mailto:saipradeep2004@gmail.com" aria-label="Email" class="grid size-10 place-items-center rounded-xl border border-line transition-colors hover:border-ink"><span data-icon="mail" class="icon size-[18px]"></span></a>
+        </div>
+      </div>
+
+      <nav aria-label="Footer" class="xl:justify-self-center">
+        <h3 class="label-mono text-ink-3 xl:sr-only">Navigation</h3>
+        <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-0.5 text-[15px] xl:mt-0 xl:flex xl:flex-nowrap xl:justify-center xl:gap-x-6 xl:[&_a]:whitespace-nowrap">
+          <li><a href="#home" class="inline-block py-1.5 text-ink-2 transition-colors hover:text-accent xl:py-0">Home</a></li>
+          <li><a href="#about" class="inline-block py-1.5 text-ink-2 transition-colors hover:text-accent xl:py-0">About</a></li>
+          <li><a href="#skills" class="inline-block py-1.5 text-ink-2 transition-colors hover:text-accent xl:py-0">Skills</a></li>
+          <li><a href="#projects" class="inline-block py-1.5 text-ink-2 transition-colors hover:text-accent xl:py-0">Projects</a></li>
+          <li><a href="#experience" class="inline-block py-1.5 text-ink-2 transition-colors hover:text-accent xl:py-0">Experience</a></li>
+          <li><a href="#education" class="inline-block py-1.5 text-ink-2 transition-colors hover:text-accent xl:py-0">Education</a></li>
+          <li><a href="#certifications" class="inline-block py-1.5 text-ink-2 transition-colors hover:text-accent xl:py-0">Certifications</a></li>
+          <li><a href="#contact" class="inline-block py-1.5 text-ink-2 transition-colors hover:text-accent xl:py-0">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="md:col-span-2 xl:col-span-1">
+        <a href="assets/Sai%20Pradeep%20S_resume.pdf" download="Sai Pradeep S_resume.pdf" data-link="resume"
+           class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-[15px] leading-none font-semibold text-accent-ink transition-colors hover:bg-ink hover:text-bg">
+          <span data-icon="download" class="icon size-[18px]"></span> Download Resume
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-line">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-sm text-ink-3">
+        <p>© <span id="year">2026</span> Sai Pradeep S. All rights reserved.</p>
+        <a href="#home" class="inline-flex items-center gap-1.5 py-1.5 font-medium text-ink-2 transition-colors hover:text-accent">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= GUARDIANAI CASE STUDY (opened from its project card) ================= -->
+  <dialog id="case-guardian" aria-labelledby="case-guardian-h"
+          class="m-auto max-h-[90vh] w-[min(980px,calc(100%-1.5rem))] overflow-y-auto rounded-3xl border border-line bg-card p-0 text-ink shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+    <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-card/90 px-5 py-4 backdrop-blur sm:px-8">
+      <p class="label-mono text-ink-2">Case study · <span class="font-bold text-ink">2025</span></p>
+      <button type="button" data-close aria-label="Close case study" class="grid size-9 place-items-center rounded-lg border border-line transition-colors hover:border-ink">
+        <span data-icon="x" class="icon size-4"></span>
+      </button>
+    </div>
+
+    <div class="p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-5">
+        <div>
+          <h3 id="case-guardian-h" class="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-none font-bold tracking-[-0.04em]">GuardianAI</h3>
+          <p class="mt-3 text-lg text-ink-2">Unified AI safety &amp; recovery system for mass gatherings.</p>
+        </div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-2 text-[13px] font-medium text-accent">
+          <span data-icon="trophy" class="icon size-4"></span> Finalist, Ujjain Mahakumbh Hackathon 2025
+        </p>
+      </div>
+
+      <dl class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl bg-card-2 p-4"><dt class="label-mono text-ink-3">Role</dt><dd class="mt-1.5 text-[15px] leading-snug font-medium">Full-stack &amp; ML development</dd></div>
+        <div class="rounded-xl bg-card-2 p-4"><dt class="label-mono text-ink-3">Backend</dt><dd class="mt-1.5 text-[15px] leading-snug font-medium">Python, Flask, MongoDB</dd></div>
+        <div class="rounded-xl bg-card-2 p-4"><dt class="label-mono text-ink-3">Frontend</dt><dd class="mt-1.5 text-[15px] leading-snug font-medium">React.js, Tailwind CSS</dd></div>
+        <div class="rounded-xl bg-card-2 p-4"><dt class="label-mono text-ink-3">Models</dt><dd class="mt-1.5 text-[15px] leading-snug font-medium">YOLOv8, InsightFace / ArcFace, DeepFace, Librosa, OpenCV</dd></div>
+      </dl>
+
+      <div class="mt-8">
+        <h4 class="label-mono text-ink-3">Overview</h4>
+        <p class="mt-2 text-ink-2">Developed a real-time AI surveillance system for threat detection using computer vision, face recognition, emotion analysis, and audio processing with a web dashboard. Designed as a local edge-processing system for secure real-time AI inference and faster response.</p>
+      </div>
+
+      <figure class="mt-8 rounded-2xl bg-card-2 p-4 sm:p-6" aria-label="GuardianAI system pipeline">
+        <ol class="grid grid-cols-1 gap-[22px] lg:grid-cols-5 lg:gap-6">
+          <li class="pipeline-step relative grid grid-cols-[26px_1fr] items-baseline gap-x-2 gap-y-0.5 rounded-xl border border-line bg-card px-4 py-3.5 sm:grid-cols-[26px_150px_1fr] lg:flex lg:flex-col lg:gap-1">
+            <span class="font-mono text-[11px] text-accent">01</span><strong class="text-[15px] font-semibold">Capture</strong>
+            <span class="col-start-2 text-[13px] leading-snug text-ink-2 sm:col-start-auto">Live CCTV video &amp; microphone audio</span>
+          </li>
+          <li class="pipeline-step relative grid grid-cols-[26px_1fr] items-baseline gap-x-2 gap-y-0.5 rounded-xl border border-line bg-card px-4 py-3.5 sm:grid-cols-[26px_150px_1fr] lg:flex lg:flex-col lg:gap-1">
+            <span class="font-mono text-[11px] text-accent">02</span><strong class="text-[15px] font-semibold">Pre-process</strong>
+            <span class="col-start-2 text-[13px] leading-snug text-ink-2 sm:col-start-auto">OpenCV frame sampling, Librosa audio features</span>
+          </li>
+          <li class="pipeline-step relative grid grid-cols-[26px_1fr] items-baseline gap-x-2 gap-y-0.5 rounded-xl border border-accent bg-card px-4 py-3.5 shadow-[inset_0_0_0_1px_var(--color-accent)] sm:grid-cols-[26px_150px_1fr] lg:flex lg:flex-col lg:gap-1">
+            <span class="font-mono text-[11px] text-accent">03</span><strong class="text-[15px] font-semibold">Edge inference</strong>
+            <span class="col-start-2 text-[13px] leading-snug text-ink-2 sm:col-start-auto">YOLOv8 · InsightFace / ArcFace · DeepFace</span>
+          </li>
+          <li class="pipeline-step relative grid grid-cols-[26px_1fr] items-baseline gap-x-2 gap-y-0.5 rounded-xl border border-line bg-card px-4 py-3.5 sm:grid-cols-[26px_150px_1fr] lg:flex lg:flex-col lg:gap-1">
+            <span class="font-mono text-[11px] text-accent">04</span><strong class="text-[15px] font-semibold">API &amp; storage</strong>
+            <span class="col-start-2 text-[13px] leading-snug text-ink-2 sm:col-start-auto">Flask REST endpoints, MongoDB events</span>
+          </li>
+          <li class="pipeline-step relative grid grid-cols-[26px_1fr] items-baseline gap-x-2 gap-y-0.5 rounded-xl border border-line bg-card px-4 py-3.5 sm:grid-cols-[26px_150px_1fr] lg:flex lg:flex-col lg:gap-1">
+            <span class="font-mono text-[11px] text-accent">05</span><strong class="text-[15px] font-semibold">Dashboard</strong>
+            <span class="col-start-2 text-[13px] leading-snug text-ink-2 sm:col-start-auto">React live feeds &amp; alert timeline</span>
+          </li>
+        </ol>
+        <figcaption class="mt-4 font-mono text-xs text-ink-3">How a frame becomes an alert. Steps 01–04 run on the local edge machine.</figcaption>
+      </figure>
+
+      <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-xl border border-line p-5">
+          <p class="label-mono text-accent">Detection</p>
+          <h5 class="mt-2 font-display text-lg font-bold tracking-tight">Suspicious activity</h5>
+          <p class="mt-1 text-[15px] text-ink-2">Object detection using YOLOv8 for suspicious activity detection.</p>
+        </div>
+        <div class="rounded-xl border border-line p-5">
+          <p class="label-mono text-accent">Identity</p>
+          <h5 class="mt-2 font-display text-lg font-bold tracking-tight">Face recognition</h5>
+          <p class="mt-1 text-[15px] text-ink-2">Face recognition implemented using InsightFace (ArcFace).</p>
+        </div>
+        <div class="rounded-xl border border-line p-5">
+          <p class="label-mono text-accent">Panic</p>
+          <h5 class="mt-2 font-display text-lg font-bold tracking-tight">Emotion + audio</h5>
+          <p class="mt-1 text-[15px] text-ink-2">Panic detection using DeepFace emotion analysis and Librosa audio processing.</p>
+        </div>
+        <div class="rounded-xl border border-line p-5">
+          <p class="label-mono text-accent">Accuracy</p>
+          <h5 class="mt-2 font-display text-lg font-bold tracking-tight">Fewer false alerts</h5>
+          <p class="mt-1 text-[15px] text-ink-2">Image preprocessing and video frame analysis to improve detection accuracy and reduce false alerts.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
 </html>
