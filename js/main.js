@@ -293,23 +293,51 @@ onScrollUI();
 addEventListener('scroll', onScrollUI, { passive: true });
 addEventListener('resize', onScrollUI);
 
+/* ---------- Typing effect on the hero name ---------- */
+(function typeName() {
+  const el = $('.name-typed');
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const text = el.textContent.trim();
+  el.textContent = '';
+  let i = 0;
+  const tick = () => {
+    i += 1;
+    el.textContent = text.slice(0, i);
+    if (i < text.length) setTimeout(tick, text[i] === ' ' ? 160 : 95);
+  };
+  setTimeout(tick, 500); // start just after "I'm" rises in
+})();
+
 /* ---------- Count-up numbers ---------- */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-$$('[data-count]').forEach((el) => {
+// Each number counts up from 0 when it first scrolls into view.
+function countUp(el) {
   const target = parseFloat(el.dataset.count);
   const decimals = (el.dataset.count.split('.')[1] || '').length;
   const suffix = el.dataset.suffix || '';
-  if (reduceMotion || Number.isNaN(target)) return;
   const start = performance.now();
-  const dur = 1200;
+  const dur = 1400;
   const step = (now) => {
     const t = Math.min((now - start) / dur, 1);
     const eased = 1 - Math.pow(1 - t, 3);
     el.textContent = (target * eased).toFixed(decimals) + suffix;
     if (t < 1) requestAnimationFrame(step);
   };
-  el.textContent = (0).toFixed(decimals) + suffix;
   requestAnimationFrame(step);
+}
+const countObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    obs.unobserve(entry.target);
+    countUp(entry.target);
+  });
+}, { threshold: 0.6 });
+$$('[data-count]').forEach((el) => {
+  const target = parseFloat(el.dataset.count);
+  if (reduceMotion || Number.isNaN(target)) return;
+  const decimals = (el.dataset.count.split('.')[1] || '').length;
+  el.textContent = (0).toFixed(decimals) + (el.dataset.suffix || '');
+  countObserver.observe(el);
 });
 
 /* ---------- Copy email ---------- */

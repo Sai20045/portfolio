@@ -199,7 +199,29 @@
   to { --ring-angle: 360deg; }
 }
 
+@keyframes name-shine {
+  to { background-position: 200% center; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
 @layer components {
+  /* hero name: orange-amber gradient that slowly shimmers, rises in on load */
+  .name-gradient {
+    background: linear-gradient(90deg,
+      var(--color-accent) 0%, #f59e0b 25%, var(--color-accent) 50%, #f59e0b 75%, var(--color-accent) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: name-shine 6s linear infinite;
+  }
+  .rise-in {
+    animation: rise-in .7s var(--ease-soft) both;
+  }
+
   /* two bright colour streaks that run around the photo's edge */
   .photo-ring {
     background: conic-gradient(
@@ -260,7 +282,8 @@
     html { scroll-behavior: auto; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
     .card, .card:hover { translate: none; transition: none; }
-    .animate-float, .animate-marquee, .photo-ring { animation: none; }
+    .animate-float, .animate-marquee, .photo-ring, .rise-in { animation: none; }
+    .name-gradient { animation: none; }
   }
 }
 
