@@ -6,7 +6,7 @@
 const LINKS = {
   github: 'https://github.com/Sai20045',
   linkedin: 'https://www.linkedin.com/in/sai-pradeep-00999a282',
-  resume: 'assets/Sai%20Pradeep%20S_resume.pdf',
+  resume: 'assets/Sai%20Pradeep_S_Resume.pdf',
 };
 
 /* ---------------------------------------------------------
