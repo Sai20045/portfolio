@@ -15,7 +15,6 @@ function renderSkills() {
       <header class="flex items-center gap-3">
         <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">${svg(cat.icon, "size-5")}</span>
         <h3 class="flex-1 font-display text-lg leading-tight font-bold tracking-tight">${esc(cat.title)}</h3>
-        <span class="grid h-6 min-w-6 place-items-center rounded-full bg-card-2 px-2 font-mono text-xs text-ink-2">${cat.items.length}</span>
       </header>
       <ul class="mt-5 border-t border-line pt-5 ${cat.wide ? "flex flex-wrap gap-2 lg:grid lg:grid-cols-5" : "flex flex-wrap gap-2"}">
         ${cat.items.map((s) => `
@@ -37,12 +36,12 @@ function projectButtons(p) {
 
 function projectBadges(p) {
   return [
-    p.year ? `<span class="rounded-full border border-ink/20 bg-card-2 px-2.5 py-0.5 font-mono text-xs font-bold text-ink">${esc(p.year)}</span>` : "",
+    p.year ? `<span class="rounded-full border border-ink/20 bg-card-2 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-ink">${esc(p.year)}</span>` : "",
     p.badge ? `<span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">${svg("trophy", "size-3.5")}${esc(p.badge)}</span>` : "",
   ].join("");
 }
 
-const stackChips = (p) => p.stack.map((t) => `<li class="rounded-md border border-line bg-card-2 px-2.5 py-1 font-mono text-xs text-ink-2">${esc(t)}</li>`).join("");
+const stackChips = (p) => p.stack.map((t) => `<li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">${esc(t)}</li>`).join("");
 
 /* Full-width project card. */
 function wideProject(p) {
@@ -64,7 +63,7 @@ function wideProject(p) {
         <h4 class="label-mono text-ink-3">Key features</h4>
         <ul class="mt-4 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-4">
           ${p.features.map((f) => `
-            <li class="flex items-center gap-2.5 rounded-xl border border-line bg-card-2 p-3 sm:items-start sm:gap-3 sm:p-3.5">
+            <li class="flex flex-col items-start gap-2 rounded-xl border border-line bg-card-2 p-3 sm:flex-row sm:gap-3 sm:p-3.5">
               <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-card text-accent sm:size-9">${svg(f.icon, "size-[18px]")}</span>
               <span>
                 <span class="block text-[13px] leading-snug font-semibold sm:text-[15px]">${esc(f.name)}</span>
@@ -88,7 +87,7 @@ function wideProject(p) {
             <h4 class="label-mono text-ink-3">Key features</h4>
             <ul class="mt-4 grid grid-cols-2 gap-2.5">
               ${p.highlights.map((h) => `
-                <li class="flex items-center gap-3 rounded-xl border border-line bg-card-2 p-3">
+                <li class="flex flex-col items-start gap-2 rounded-xl border border-line bg-card-2 p-3 sm:flex-row sm:items-center sm:gap-3">
                   <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">${svg(h.icon, "size-[18px]")}</span>
                   <span class="text-sm leading-snug font-semibold">${esc(h.label)}</span>
                 </li>`).join("")}
@@ -136,15 +135,15 @@ function renderExperience() {
       <div class="card p-5 sm:p-8">
         <header class="flex flex-wrap items-start justify-between gap-4">
           <div class="flex items-start gap-4">
-            <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">${svg("briefcase", "size-[22px]")}</span>
+            <span class="hidden size-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent sm:grid">${svg("briefcase", "size-[22px]")}</span>
             <div>
               <h3 class="font-display text-xl leading-tight font-bold tracking-tight sm:text-2xl">${esc(x.role)}</h3>
               <p class="mt-1 font-semibold text-accent">${esc(x.company)}</p>
             </div>
           </div>
           <div class="flex flex-wrap gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-card-2 px-3 py-1 font-mono text-xs font-bold text-ink">${svg("calendar", "size-3.5")}${esc(x.period)}</span>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-xs font-medium text-ink">${svg("mapPin", "size-3.5")}${esc(x.mode)}</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-card-2 px-3 py-1 text-xs font-semibold tabular-nums text-ink">${svg("calendar", "size-3.5")}${esc(x.period)}</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs font-medium text-ink">${svg("mapPin", "size-3.5")}${esc(x.mode)}</span>
           </div>
         </header>
 
@@ -155,7 +154,7 @@ function renderExperience() {
           <h4 class="label-mono text-ink-3">Key modules developed</h4>
           <ul class="mt-4 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-3">
             ${x.modules.map((mo) => `
-              <li class="flex items-center gap-2.5 rounded-xl border border-line bg-card-2 p-3 sm:items-start sm:gap-3 sm:p-3.5">
+              <li class="flex flex-col items-start gap-2 rounded-xl border border-line bg-card-2 p-3 sm:flex-row sm:gap-3 sm:p-3.5">
                 <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-card text-accent sm:size-9">${svg(mo.icon, "size-[18px]")}</span>
                 <span>
                   <span class="block text-[13px] leading-snug font-semibold sm:text-[15px]">${esc(mo.name)}</span>
@@ -299,16 +298,17 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $$('[data-count]').forEach((el) => {
   const target = parseFloat(el.dataset.count);
   const decimals = (el.dataset.count.split('.')[1] || '').length;
+  const suffix = el.dataset.suffix || '';
   if (reduceMotion || Number.isNaN(target)) return;
   const start = performance.now();
   const dur = 1200;
   const step = (now) => {
     const t = Math.min((now - start) / dur, 1);
     const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = (target * eased).toFixed(decimals);
+    el.textContent = (target * eased).toFixed(decimals) + suffix;
     if (t < 1) requestAnimationFrame(step);
   };
-  el.textContent = (0).toFixed(decimals);
+  el.textContent = (0).toFixed(decimals) + suffix;
   requestAnimationFrame(step);
 });
 

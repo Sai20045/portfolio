@@ -21,7 +21,6 @@ const SKILLS = [
     items: [
       { name: "Python", icon: "terminal" },
       { name: "JavaScript ES6+", icon: "code" },
-      { name: "TypeScript", icon: "fileCode" },
     ],
   },
   {
@@ -31,6 +30,7 @@ const SKILLS = [
     items: [
       { name: "HTML5", icon: "fileCode" },
       { name: "CSS3", icon: "palette" },
+      { name: "RESTful APIs", icon: "send" },
     ],
   },
   {
