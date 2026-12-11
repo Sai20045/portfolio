@@ -9,21 +9,29 @@
   <meta property="og:title" content="Sai Pradeep S — Full Stack Developer">
   <meta property="og:description" content="Full Stack Developer building responsive, scalable web applications in Python, Django and React.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/sai-pradeep.jpg">
-  <meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+  <meta property="og:url" content="https://saipradeep-portfolio.vercel.app/">
+  <meta property="og:site_name" content="Sai Pradeep S">
+  <meta property="og:image" content="https://saipradeep-portfolio.vercel.app/assets/sai-pradeep.jpg">
+  <meta property="og:image:alt" content="Portrait of Sai Pradeep S">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sai Pradeep S — Full Stack Developer">
+  <meta name="twitter:description" content="Full Stack Developer building responsive, scalable web applications in Python, Django and React.">
+  <meta name="twitter:image" content="https://saipradeep-portfolio.vercel.app/assets/sai-pradeep.jpg">
+  <link rel="canonical" href="https://saipradeep-portfolio.vercel.app/">
+  <meta name="theme-color" content="#0e0e0d">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=1">
 
   <script>
     (function () {
       document.documentElement.classList.add('js');
-      var t = localStorage.getItem('theme');
-      if (t) document.documentElement.setAttribute('data-theme', t);
+      // Dark by default for every visitor; a saved choice (from the theme button) wins.
+      var t = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
 </head>
@@ -104,13 +112,7 @@
       <div class="reveal order-1 lg:order-1">
         <p class="rise-in font-display text-[clamp(1.5rem,3vw,2.25rem)] leading-none font-bold tracking-tight text-ink">I'm</p>
         <h1 class="name-gradient mt-1 min-h-[1em] pb-2 font-display text-[clamp(2.3rem,10.5vw,5rem)] leading-[1] font-bold tracking-[-0.045em]" aria-label="Sai Pradeep S"><span class="name-typed">Sai Pradeep S</span></h1>
-        <p class="rise-in mt-3 flex flex-col items-start gap-1 text-[15px] font-semibold text-ink-2 [animation-delay:.3s] sm:flex-row sm:items-center sm:gap-x-3 sm:text-base">
-          <span>Full Stack Developer</span>
-          <span class="hidden size-1 rounded-full bg-ink-3 sm:block" aria-hidden="true"></span>
-          <span class="inline-flex items-center gap-1.5"><span data-icon="mapPin" class="icon size-4 text-accent"></span>Chennai, Tamil Nadu</span>
-        </p>
-
-        <h2 class="rise-in mt-9 font-display text-[clamp(1.35rem,2.4vw,1.7rem)] leading-tight font-bold tracking-tight text-accent [animation-delay:.45s]">
+        <h2 class="rise-in mt-7 font-display text-[clamp(1.35rem,2.4vw,1.7rem)] leading-tight font-bold tracking-tight text-accent [animation-delay:.45s]">
           Professional Summary
         </h2>
 
@@ -180,6 +182,7 @@
     <!-- ================= SKILLS (rendered from js/data.js) ================= -->
     <section id="skills" aria-labelledby="skills-h" class="wrap py-12 sm:py-24">
       <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <span class="mx-auto mb-4 block h-1 w-10 rounded-full bg-accent" aria-hidden="true"></span>
         <h2 id="skills-h" class="font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Skills &amp; Tech Stack</h2>
         <p class="mt-4 text-ink-2">Languages, frameworks, databases and tools I work with.</p>
       </div>
@@ -190,6 +193,7 @@
     <!-- ================= EXPERIENCE ================= -->
     <section id="experience" aria-labelledby="exp-h" class="wrap py-12 sm:py-24">
       <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <span class="mx-auto mb-4 block h-1 w-10 rounded-full bg-accent" aria-hidden="true"></span>
         <h2 id="exp-h" class="font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Work Experience</h2>
         <p class="mt-4 text-ink-2">Industry internships in full-stack web application development.</p>
       </div>
@@ -204,6 +208,7 @@
     <!-- ================= PROJECTS (rendered from js/data.js) ================= -->
     <section id="projects" aria-labelledby="projects-h" class="wrap py-12 sm:py-24">
       <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <span class="mx-auto mb-4 block h-1 w-10 rounded-full bg-accent" aria-hidden="true"></span>
         <h2 id="projects-h" class="font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Featured Projects</h2>
         <p class="mt-4 text-ink-2">Hands-on project work in full-stack development and AI.</p>
       </div>
@@ -221,6 +226,7 @@
     <!-- ================= EDUCATION ================= -->
     <section id="education" aria-labelledby="edu-h" class="wrap py-12 sm:py-24">
       <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <span class="mx-auto mb-4 block h-1 w-10 rounded-full bg-accent" aria-hidden="true"></span>
         <h2 id="edu-h" class="font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">My Education</h2>
         <p class="mt-4 text-ink-2">My academic background.</p>
       </div>
@@ -269,6 +275,7 @@
     <!-- ================= CERTIFICATIONS & AWARDS ================= -->
     <section id="certifications" aria-labelledby="cert-h" class="wrap py-12 sm:py-24">
       <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <span class="mx-auto mb-4 block h-1 w-10 rounded-full bg-accent" aria-hidden="true"></span>
         <h2 id="cert-h" class="font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Certifications &amp; Awards</h2>
         <p class="mt-4 text-ink-2">Courses completed and recognition received.</p>
       </div>
@@ -319,6 +326,7 @@
     <!-- ================= CONTACT ================= -->
     <section id="contact" aria-labelledby="contact-h" class="wrap py-12 sm:py-24">
       <div class="reveal mx-auto mb-8 max-w-2xl text-center sm:mb-14">
+        <span class="mx-auto mb-4 block h-1 w-10 rounded-full bg-accent" aria-hidden="true"></span>
         <h2 id="contact-h" class="font-display text-[clamp(2rem,4.2vw,3rem)] leading-tight font-bold tracking-[-0.03em]">Let's Build Something Together</h2>
         <p class="mt-4 text-ink-2">I'm currently looking for opportunities where I can learn, contribute, and grow as a software developer. If you're hiring or would like to connect, feel free to reach out.</p>
       </div>
@@ -387,16 +395,16 @@
 
   <!-- ================= FOOTER ================= -->
   <footer class="mt-10 border-t border-line bg-card">
-    <div class="wrap flex flex-col items-center gap-5 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
+    <div class="wrap flex flex-col items-center gap-5 py-8 text-center md:flex-row md:justify-between md:text-left">
       <div class="flex items-center gap-3">
-        <span class="grid size-10 place-items-center rounded-xl border border-accent/30 bg-accent-soft text-accent"><span data-icon="code" class="icon size-5"></span></span>
-        <span class="leading-tight">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent-soft text-accent"><span data-icon="code" class="icon size-5"></span></span>
+        <span class="text-left leading-tight">
           <span class="block font-display text-lg font-bold tracking-tight">Sai Pradeep S</span>
           <span class="block text-[12.5px] font-medium whitespace-nowrap text-ink-3">Full Stack Developer</span>
         </span>
       </div>
 
-      <p class="text-sm text-ink-2 sm:order-none">© <span id="year">2026</span> Sai Pradeep S. All rights reserved.</p>
+      <p class="text-sm text-ink-2">© <span id="year">2026</span> Sai Pradeep S. All rights reserved.</p>
 
       <a href="assets/Sai%20Pradeep_S_Resume.pdf" download="Sai Pradeep_S_Resume.pdf" data-link="resume"
          class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-[15px] leading-none font-semibold text-accent-ink transition-[color,background-color,scale] duration-200 ease-soft hover:scale-105 hover:bg-ink hover:text-bg">
@@ -489,7 +497,112 @@
     </div>
   </dialog>
 
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <!-- ================= HOLIDAY TOUR BOOKING CASE STUDY (opened from its project card) ================= -->
+  <dialog id="case-holiday" aria-labelledby="case-holiday-h"
+          class="m-auto max-h-[90vh] w-[min(980px,calc(100%-1.5rem))] overflow-y-auto rounded-3xl border border-line bg-card p-0 text-ink shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+    <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-card/90 px-5 py-4 backdrop-blur sm:px-8">
+      <p class="label-mono text-ink-2">Case study · <span class="font-bold text-ink">Full stack project</span></p>
+      <button type="button" data-close aria-label="Close case study" class="grid size-9 place-items-center rounded-lg border border-line transition-colors hover:border-ink">
+        <span data-icon="x" class="icon size-4"></span>
+      </button>
+    </div>
+
+    <div class="p-5 sm:p-8">
+      <h3 id="case-holiday-h" class="font-display text-[clamp(2rem,5vw,3.25rem)] leading-none font-bold tracking-[-0.04em]">Holiday Tour Booking</h3>
+      <p class="mt-3 text-lg text-ink-2">Personal Full Stack Development Project</p>
+
+      <dl class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl bg-card-2 p-4"><dt class="label-mono text-ink-3">Role</dt><dd class="mt-1.5 text-[15px] leading-snug font-medium">Full-stack development</dd></div>
+        <div class="rounded-xl bg-card-2 p-4"><dt class="label-mono text-ink-3">What I built</dt><dd class="mt-1.5 text-[15px] leading-snug font-medium">Website, CRM &amp; Backend</dd></div>
+        <div class="rounded-xl bg-card-2 p-4"><dt class="label-mono text-ink-3">Frontend</dt><dd class="mt-1.5 text-[15px] leading-snug font-medium">React.js, TypeScript, Tailwind CSS</dd></div>
+        <div class="rounded-xl bg-card-2 p-4"><dt class="label-mono text-ink-3">Backend</dt><dd class="mt-1.5 text-[15px] leading-snug font-medium">Node.js, Express.js, PostgreSQL</dd></div>
+      </dl>
+
+      <div class="mt-8">
+        <h4 class="label-mono text-ink-3">Overview</h4>
+        <p class="mt-2 text-ink-2">Designed and developed a responsive Holiday Tour Booking Website that allows users to explore holiday destinations, browse travel packages, and book their preferred tours through an intuitive user interface.</p>
+        <p class="mt-3 text-ink-2">The project focuses on creating a smooth travel booking experience with organized destination listings, featured tour packages, search functionality, and user authentication pages.</p>
+      </div>
+
+      <div class="mt-8">
+        <h4 class="label-mono text-ink-3">What I built</h4>
+        <div class="mt-4 grid gap-3 md:grid-cols-3">
+          <div class="rounded-xl border border-line p-5">
+            <span class="grid size-10 place-items-center rounded-lg bg-accent-soft text-accent"><span data-icon="monitor" class="icon size-5"></span></span>
+            <h5 class="mt-3 font-display text-lg font-bold tracking-tight">Website</h5>
+            <p class="mt-1 text-[15px] text-ink-2">The customer-facing React + TypeScript site, styled with Tailwind CSS, where users explore destinations, browse packages and book tours.</p>
+          </div>
+          <div class="rounded-xl border border-line p-5">
+            <span class="grid size-10 place-items-center rounded-lg bg-accent-soft text-accent"><span data-icon="layout" class="icon size-5"></span></span>
+            <h5 class="mt-3 font-display text-lg font-bold tracking-tight">CRM</h5>
+            <p class="mt-1 text-[15px] text-ink-2">The admin CRM used to manage the booking platform.</p>
+          </div>
+          <div class="rounded-xl border border-line p-5">
+            <span class="grid size-10 place-items-center rounded-lg bg-accent-soft text-accent"><span data-icon="server" class="icon size-5"></span></span>
+            <h5 class="mt-3 font-display text-lg font-bold tracking-tight">Backend</h5>
+            <p class="mt-1 text-[15px] text-ink-2">REST APIs built with Node.js and Express.js on a PostgreSQL database, documented with Swagger. They power both the website and the CRM.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h4 class="label-mono text-ink-3">Website features</h4>
+        <ul class="mt-4 grid gap-2.5 sm:grid-cols-2">
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card-2 p-3.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-card text-accent"><span data-icon="home" class="icon size-[18px]"></span></span>
+            <span><span class="block text-[15px] leading-snug font-semibold">Home Page</span><span class="mt-0.5 block text-[13px] leading-snug text-ink-2">Attractive landing page with hero section, navigation, and featured destinations.</span></span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card-2 p-3.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-card text-accent"><span data-icon="mapPin" class="icon size-[18px]"></span></span>
+            <span><span class="block text-[15px] leading-snug font-semibold">Destination Listings</span><span class="mt-0.5 block text-[13px] leading-snug text-ink-2">Displayed popular destinations with images, ratings, duration, and pricing.</span></span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card-2 p-3.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-card text-accent"><span data-icon="box" class="icon size-[18px]"></span></span>
+            <span><span class="block text-[15px] leading-snug font-semibold">Tour Packages</span><span class="mt-0.5 block text-[13px] leading-snug text-ink-2">Showcased holiday packages with detailed information and pricing.</span></span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card-2 p-3.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-card text-accent"><span data-icon="search" class="icon size-[18px]"></span></span>
+            <span><span class="block text-[15px] leading-snug font-semibold">Tour Search</span><span class="mt-0.5 block text-[13px] leading-snug text-ink-2">Added destination-based search and travel date selection.</span></span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card-2 p-3.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-card text-accent"><span data-icon="lock" class="icon size-[18px]"></span></span>
+            <span><span class="block text-[15px] leading-snug font-semibold">User Authentication</span><span class="mt-0.5 block text-[13px] leading-snug text-ink-2">Designed Login and Registration pages.</span></span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card-2 p-3.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-card text-accent"><span data-icon="calendar" class="icon size-[18px]"></span></span>
+            <span><span class="block text-[15px] leading-snug font-semibold">Booking Interface</span><span class="mt-0.5 block text-[13px] leading-snug text-ink-2">Created a booking flow for users to explore and select holiday packages.</span></span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card-2 p-3.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-card text-accent"><span data-icon="mail" class="icon size-[18px]"></span></span>
+            <span><span class="block text-[15px] leading-snug font-semibold">About &amp; Contact Pages</span><span class="mt-0.5 block text-[13px] leading-snug text-ink-2">Provided website information and contact details.</span></span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-line bg-card-2 p-3.5">
+            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-card text-accent"><span data-icon="monitor" class="icon size-[18px]"></span></span>
+            <span><span class="block text-[15px] leading-snug font-semibold">Responsive Design</span><span class="mt-0.5 block text-[13px] leading-snug text-ink-2">Optimized layouts for desktop, tablet, and mobile screens.</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mt-8 grid gap-8 border-t border-line pt-8 md:grid-cols-[1.35fr_1fr] md:gap-12">
+        <div>
+          <h4 class="label-mono text-ink-3">My responsibilities</h4>
+          <ul class="mt-4 grid gap-3 text-[15px] text-ink-2">
+          <li class="flex gap-3"><span class="mt-1 text-accent"><span data-icon="check" class="icon size-4"></span></span><span>Designed and developed the website UI from scratch.</span></li>
+          <li class="flex gap-3"><span class="mt-1 text-accent"><span data-icon="check" class="icon size-4"></span></span><span>Structured reusable HTML sections and responsive layouts.</span></li>
+          <li class="flex gap-3"><span class="mt-1 text-accent"><span data-icon="check" class="icon size-4"></span></span><span>Implemented styling and interactive frontend components.</span></li>
+          <li class="flex gap-3"><span class="mt-1 text-accent"><span data-icon="check" class="icon size-4"></span></span><span>Organized project files and maintained clean code structure.</span></li>
+          <li class="flex gap-3"><span class="mt-1 text-accent"><span data-icon="check" class="icon size-4"></span></span><span>Used Git and GitHub for version control and project management.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label-mono text-ink-3">Tech stack</h4>
+          <ul class="mt-4 flex flex-wrap gap-1.5"><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">React.js</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">TypeScript</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">Tailwind CSS</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">Node.js</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">Express.js</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">PostgreSQL</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">REST APIs</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">Swagger</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">HTML5</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">CSS3</li><li class="rounded-md border border-line bg-card-2 px-2.5 py-1 text-xs font-medium text-ink-2">Git &amp; GitHub</li></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js?v=1" defer></script>
+  <script src="js/main.js?v=1" defer></script>
 </body>
 </html>

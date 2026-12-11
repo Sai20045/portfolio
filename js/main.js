@@ -10,17 +10,31 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 /* ---------- Skills ---------- */
 function renderSkills() {
+  const logoTile = (s) => `
+    <li class="flex w-[64px] flex-col items-center gap-1.5 text-center">
+      <span class="grid size-11 place-items-center rounded-xl border border-line bg-card-2 transition-[translate,border-color] duration-200 hover:-translate-y-0.5 hover:border-accent/60">
+        ${s.logo
+          ? `<img src="assets/tech/${s.logo}.svg" alt="" width="22" height="22" loading="lazy" class="size-[22px] ${s.mono ? 'dark:brightness-0 dark:invert' : s.bright ? 'dark:brightness-[1.9]' : ''}">`
+          : `<span class="text-accent">${svg(s.icon, 'size-5')}</span>`}
+      </span>
+      <span class="text-[11.5px] leading-snug font-medium text-ink-2">${esc(s.name)}</span>
+    </li>`;
+  const pill = (s) => `
+    <li class="inline-flex items-center gap-2 rounded-lg border border-line bg-card-2/60 px-3 py-2 text-[15px] leading-none font-medium whitespace-nowrap lg:justify-center lg:py-3">
+      <span class="text-accent">${svg(s.icon, 'size-4')}</span>${esc(s.name)}
+    </li>`;
+
   $("#skill-grid").innerHTML = SKILLS.map((cat) => `
     <article class="card reveal flex flex-col p-5 sm:p-6 ${cat.wide ? "md:col-span-2 lg:col-span-3" : ""}" data-cat="${cat.id}">
-      <header class="flex items-center gap-3">
+      <header class="flex items-start gap-3.5">
         <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">${svg(cat.icon, "size-5")}</span>
-        <h3 class="flex-1 font-display text-lg leading-tight font-bold tracking-tight">${esc(cat.title)}</h3>
+        <div class="min-w-0">
+          <h3 class="font-display text-lg leading-tight font-bold tracking-tight">${esc(cat.title)}</h3>
+          ${cat.desc ? `<p class="mt-1 text-sm leading-snug text-ink-2">${esc(cat.desc)}</p>` : ""}
+        </div>
       </header>
-      <ul class="mt-5 border-t border-line pt-5 ${cat.wide ? "flex flex-wrap gap-2 lg:grid lg:grid-cols-5" : "flex flex-wrap gap-2"}">
-        ${cat.items.map((s) => `
-          <li class="inline-flex items-center gap-2 rounded-lg border border-line bg-card-2/60 px-3 py-2 text-[15px] leading-none font-medium whitespace-nowrap transition-colors hover:border-accent/50 hover:text-accent ${cat.wide ? "lg:justify-center lg:py-3" : ""}">
-            <span class="text-ink-3">${svg(s.icon, "size-4")}</span>${esc(s.name)}
-          </li>`).join("")}
+      <ul class="mt-5 border-t border-line pt-5 ${cat.wide ? "flex flex-wrap gap-2 lg:grid lg:grid-cols-5" : "flex flex-wrap gap-x-1.5 gap-y-3.5"}">
+        ${cat.items.map(cat.wide ? pill : logoTile).join("")}
       </ul>
     </article>`).join("");
 }
@@ -352,6 +366,35 @@ $$('[data-copy]').forEach((btn) => {
     setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
   });
 });
+
+/* ---------- Touch screens: card "press" effect ----------
+   Phones have no hover, so a card lights up while it is being touched.
+   Scrolling past a card cancels it, so it doesn't flash while scrolling. */
+if (matchMedia('(hover: none)').matches) {
+  let pressed = null;
+  let pressTimer;
+  const release = () => {
+    clearTimeout(pressTimer);
+    if (pressed) {
+      const card = pressed;
+      pressed = null;
+      setTimeout(() => card.classList.remove('is-pressed'), 180);
+    }
+  };
+  document.addEventListener('touchstart', (e) => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    pressed = card;
+    // tiny delay so a quick scroll flick doesn't light the card up
+    pressTimer = setTimeout(() => card.classList.add('is-pressed'), 70);
+  }, { passive: true });
+  document.addEventListener('touchmove', () => {
+    clearTimeout(pressTimer);
+    if (pressed) { pressed.classList.remove('is-pressed'); pressed = null; }
+  }, { passive: true });
+  document.addEventListener('touchend', release, { passive: true });
+  document.addEventListener('touchcancel', release, { passive: true });
+}
 
 /* ---------- Footer year ---------- */
 $('#year').textContent = new Date().getFullYear();

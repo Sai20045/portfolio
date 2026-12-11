@@ -13,4 +13,12 @@ fs.mkdirSync(out);
 for (const item of ['index.html', 'css', 'js', 'assets']) {
   fs.cpSync(path.join(root, item), path.join(out, item), { recursive: true });
 }
-console.log('Built site into dist/');
+
+// Cache-busting: give each deploy a fresh ?v= on the CSS/JS links,
+// so browsers always load the newest styles and scripts together.
+const version = Date.now().toString(36);
+const page = path.join(out, 'index.html');
+const html = fs.readFileSync(page, 'utf8').replace(/(\.(?:css|js))\?v=[\w.-]*/g, (m, ext) => `${ext}?v=${version}`);
+fs.writeFileSync(page, html);
+
+console.log(`Built site into dist/ (version ${version})`);
